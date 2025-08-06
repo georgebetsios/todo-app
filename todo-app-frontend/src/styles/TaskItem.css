@@ -1,0 +1,201 @@
+.taskitem-listitem {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  background: #ffffff;
+}
+
+.taskitem-listitem:hover {
+  background: linear-gradient(180deg, #fbfeff, #f4fbfc);
+  border-color: rgba(0,0,0,0.04);
+  box-shadow: 0 6px 18px rgba(6, 24, 40, 0.04);
+}
+
+.taskitem-left {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.taskitem-left.editing {
+  flex-direction: column;
+  align-items: flex-start; 
+  gap: 8px;
+}
+
+.custom-checkbox {
+  display: inline-block;
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  margin-top: 4px;
+}
+.custom-checkbox input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+.custom-checkbox .checkmark {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #eef6f8;
+  border: 1px solid #d6e6ea;
+  transition: background-color 0.18s ease, transform 0.12s ease, border-color 0.18s ease;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.02);
+}
+
+.custom-checkbox input:checked + .checkmark {
+  background: linear-gradient(180deg,#2ecc71,#27ae60);
+  border-color: rgba(0,0,0,0.06);
+  transform: scale(0.98);
+}
+
+.custom-checkbox .checkmark::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 12px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  opacity: 0;
+  transition: transform 0.12s ease 0.02s, opacity 0.12s ease;
+}
+
+.custom-checkbox input:checked + .checkmark::after {
+  transform: rotate(45deg) scale(1);
+  opacity: 1;
+}
+
+.taskitem-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.taskitem-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f2d3d;
+  line-height: 1.2;
+  word-break: break-word;
+  transition: color 0.18s ease, text-decoration 0.18s ease, opacity 0.18s ease;
+}
+
+.taskitem-description {
+  font-size: 0.92rem;
+  color: #58616b;
+  opacity: 0.95;
+  line-height: 1.4;
+  max-height: 4.2em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taskitem-listitem.completed .taskitem-title {
+  text-decoration: line-through;
+  color: #8b97a3;
+  opacity: 0.9;
+}
+
+.taskitem-listitem.completed .taskitem-description {
+  color: #9aa6af;
+  opacity: 0.8;
+}
+
+.taskitem-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 110px;
+}
+
+.taskitem-actions button {
+  width: 75px;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: none;
+  font-weight: 700;
+  margin-left: 8px;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.taskitem-editbtn {
+  background: linear-gradient(180deg,#53adf8,#2d9bf0);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(41,121,200,0.12);
+}
+
+.taskitem-editbtn:not(:disabled):hover { 
+  transform: translateY(-2px); 
+}
+
+
+.taskitem-deletebtn {
+  background: linear-gradient(180deg,#ff6b6b,#e34b4b);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(227,75,75,0.12);
+}
+
+.taskitem-deletebtn:not(:disabled):hover { 
+  transform: translateY(-2px); 
+}
+
+.taskitem-savebtn {
+  background: linear-gradient(180deg,#2ecc71,#27ae60);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(39,174,96,0.12);
+}
+.taskitem-savebtn:not(:disabled):hover { 
+  transform: translateY(-2px); 
+}
+
+.taskitem-cancelbtn {
+  background: #f1f1f1;
+  color: #333;
+  box-shadow: none;
+}
+
+.taskitem-cancelbtn:not(:disabled):hover {
+  background: #e5e5e5;
+}
+
+.taskitem-input,
+.taskitem-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e1e7ea;
+  background: #fbffff;
+  font-size: 0.98rem;
+  resize: vertical;
+}
+.taskitem-input:focus,
+.taskitem-textarea:focus {
+  outline: none;
+  box-shadow: 0 6px 16px rgba(52,152,219,0.06);
+  border-color: #b6dff0;
+}
+
+@media (max-width: 560px) {
+  .taskitem-actions { min-width: 88px; gap: 6px; }
+  .taskitem-listitem { padding: 10px; }
+  .taskitem-title { font-size: 0.98rem; }
+}
